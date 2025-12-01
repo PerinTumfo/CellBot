@@ -39,7 +39,7 @@ Instead, it leverages the **Android smartphone** you already own as a high-perfo
         |
    [Dashboard] (Flask/SocketIO)
 
-
+```
 
 ## 📦 Hardware RequirementsRobot Chassis:
 2WD or 4WD kit.Motors: 4x DC Motors (TT Gearbox style recommended).
@@ -58,11 +58,18 @@ Responsibilities:Receives video & sensor packets.Runs Lane Detection & Visual Od
  Kotlin (Jetpack Compose).Libs: stream-webrtc-android, usb-serial-for-android.
 Responsibilities:Captures Camera2 frames.Listens to Accelerometer/Gyroscope/Magnetometer & Location Services.Forwards serial commands from WebRTC $\rightarrow$ USB OTG $\rightarrow$ Arduino.
 
-## 3. The Muscle (Arduino)Language: C++.Responsibilities:Parses serial strings (e.g., CMD,150,-150).Generates PWM signals for motor drivers.Implements safety watchdog (stops if phone disconnects).
+## 3. The Muscle (Arduino)Language: C++.
+Responsibilities:Parses serial strings (e.g., CMD,150,-150).Generates PWM signals for motor drivers.Implements safety watchdog (stops if phone disconnects).
 ## ⚡ Getting Started
-Step 1: Arduino SetupOpen Arduino/Aiduinocontrol.ino.Connect your Arduino.Upload the sketch.Wiring:Left Motor PWM: Pin 6 (En), Pins 4, 5 (Dir)Right Motor PWM: Pin 9 (En), Pins 7, 8 (Dir)
-Step 2: Android SetupOpen robotcontroller in Android Studio.Build and Install the CellBot Controller app on your phone.Permissions: Allow Camera, Location, and USB access when prompted.
-Step 3: PC Brain SetupCritical: You must run the Signaling Server and the Main Brain in two separate terminals.Install dependencies:Bashpip install -r brain/requirements.txt
+Step 1: Arduino SetupOpen Arduino/Aiduinocontrol.ino.
+Connect your Arduino.
+Upload the sketch.
+Wiring:Left Motor PWM: Pin 6 (En), Pins 4, 5 (Dir)Right Motor PWM: Pin 9 (En), Pins 7, 8 (Dir)
+Step 2: Android SetupOpen robotcontroller in Android Studio.
+Build and Install the CellBot Controller app on your phone.
+Permissions: Allow Camera, Location, and USB access when prompted.
+Step 3: PC Brain SetupCritical: You must run the Signaling Server and the Main Brain in two separate terminals.
+Install dependencies:Bashpip install -r brain/requirements.txt
 Terminal 1: The Switchboard (Keep this running!) signaling_server.py
 Wait until you see: Starting signaling server on 0.0.0.0:8765Terminal
 2: The /main.py
@@ -76,8 +83,10 @@ If the PC or Phone crashes, the Arduino stops motors after 500ms of silence.
 Geofencing: Define safe zones on the dashboard map; robot stops if it breaches the boundary.
 Emergency Stop: Big red button on the Dashboard interface.
 
-##🤝 Contributing
+## 🤝 Contributing
 Contributions are welcome! Please fork this repository and submit a pull request for improvements to the CV algorithms, EKF tuning, or Dashboard UI.
 
 ##📄 License
 This project is licensed under the MIT License - see the LICENSE file for details.
+---
+
